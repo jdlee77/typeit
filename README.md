@@ -14,6 +14,13 @@ The phone and computer link the same way scanit's Phone scanner does (`src/phone
 
 Run it on the PC (no install, no admin rights). It shows whether the WebView2 runtime works, whether the network reaches the linking service and allows a direct phone connection, and, after **Start typing test**, types `SN-4471-ABCD-xyz-0987` four times into the window you click into, with a 5, 2, 1 and then 0 ms pause between keys, each followed by Enter.
 
+### What the tests found
+
+- Typing all at once loses keys: Windows 11 Notepad kept only the first two letters of a burst. Keys must go one at a time with a pause.
+- Real key presses and plain characters both work, but real key presses follow Caps Lock and the keyboard layout, so the Receiver sends plain characters.
+- Too short a pause types **wrong** characters, not just missing ones: at 2 ms and less, Notepad doubled and replaced characters. 5 ms was the fastest that typed correctly; the Receiver uses **10 ms**, which also worked in Excel, for a safety margin (about 0.4 s for a 20-character code).
+- The C test program was flagged as a virus when downloaded; the Tauri receiver test, built by GitHub with Microsoft's compiler, downloaded and ran.
+
 ### First test program
 
 The C test program below was flagged by Windows Defender as a virus when downloaded in a browser (a false alarm: it types into other programs and reads the window in front, as keyloggers also do, and is small and unsigned). The receiver test replaces it.
