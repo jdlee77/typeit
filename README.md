@@ -6,7 +6,7 @@ The phone and computer link the same way scanit's Phone scanner does (`src/phone
 
 ## Status: checking that a work PC will run it
 
-Before building the Receiver, `test-exe/typeit-test.exe` (42 KB, no install, no admin rights) checks that a work PC will run an unsigned program, let it type into Excel, and has the WebView2 runtime. Download it, double-click it (if Windows says "protected your PC", choose **More info → Run anyway**), click OK, then click into an empty Excel cell within 5 seconds. It types `typeit test 123`, presses Enter, and shows what it found.
+Before building the Receiver, `test-exe/typeit-test.exe` (42 KB, no install, no admin rights) checks that a work PC will run an unsigned program, let it type into Excel, and has the WebView2 runtime. Download it, double-click it (if Windows says "protected your PC", choose **More info → Run anyway**), click OK, then click into an empty Excel cell within 5 seconds. It types two lines, one key at a time (`Line A: real keys ABC-123` as real key presses, `Line B: characters ABC-123` as plain characters), each followed by Enter, and shows what it found.
 
 To rebuild it on Linux (needs `gcc-mingw-w64-x86-64`), from `test-exe/`:
 

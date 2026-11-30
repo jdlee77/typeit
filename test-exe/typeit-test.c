@@ -24,27 +24,49 @@ static BOOL isAdmin(void) {
   return ok && e.TokenIsElevated;
 }
 
-static UINT typeText(const wchar_t *text) {
-  INPUT in[128] = {0}; UINT n = 0;
-  for (const wchar_t *c = text; *c && n < 120; c++) {
-    in[n].type = INPUT_KEYBOARD; in[n].ki.wScan = *c; in[n].ki.dwFlags = KEYEVENTF_UNICODE; n++;
-    in[n] = in[n - 1]; in[n].ki.dwFlags |= KEYEVENTF_KEYUP; n++;
+// One key event per SendInput call, with a pause between keys: a burst of events all at once is
+// dropped by some programs (Windows 11 Notepad typed only the first two letters of a burst).
+static int sent, wanted;
+static void key(WORD vk, WORD scan, DWORD flags, int pauseMs) {
+  INPUT in = {0};
+  in.type = INPUT_KEYBOARD; in.ki.wVk = vk; in.ki.wScan = scan; in.ki.dwFlags = flags;
+  wanted++; sent += SendInput(1, &in, sizeof in);
+  Sleep(pauseMs);
+}
+static void press(WORD vk, int pauseMs) { key(vk, 0, 0, pauseMs); key(vk, 0, KEYEVENTF_KEYUP, pauseMs); }
+
+// Way A: real keys, as a USB scanner or keyboard sends them (Shift held for capitals and symbols).
+static void typeRealKeys(const wchar_t *text, int pauseMs) {
+  for (const wchar_t *c = text; *c; c++) {
+    SHORT k = VkKeyScanW(*c);
+    if (k == -1) { key(0, *c, KEYEVENTF_UNICODE, pauseMs); key(0, *c, KEYEVENTF_UNICODE | KEYEVENTF_KEYUP, pauseMs); continue; }
+    BOOL shift = (k >> 8) & 1;
+    if (shift) key(VK_SHIFT, 0, 0, pauseMs);
+    press(LOBYTE(k), pauseMs);
+    if (shift) key(VK_SHIFT, 0, KEYEVENTF_KEYUP, pauseMs);
   }
-  in[n].type = INPUT_KEYBOARD; in[n].ki.wVk = VK_RETURN; n++;
-  in[n].type = INPUT_KEYBOARD; in[n].ki.wVk = VK_RETURN; in[n].ki.dwFlags = KEYEVENTF_KEYUP; n++;
-  return SendInput(n, in, sizeof(INPUT)) == n;
+  press(VK_RETURN, pauseMs);
+}
+
+// Way B: each character sent as itself (works for any letter, but some programs handle it worse).
+static void typeCharacters(const wchar_t *text, int pauseMs) {
+  for (const wchar_t *c = text; *c; c++) { key(0, *c, KEYEVENTF_UNICODE, pauseMs); key(0, *c, KEYEVENTF_UNICODE | KEYEVENTF_KEYUP, pauseMs); }
+  press(VK_RETURN, pauseMs);
 }
 
 int WINAPI wWinMain(HINSTANCE h, HINSTANCE p, PWSTR cmd, int show) {
   MessageBoxW(NULL,
-    L"This test types one line into whatever window you pick.\n\n"
-    L"Click OK, then within 5 seconds click into an empty Excel cell (or Notepad).",
+    L"This test types two lines into whatever window you pick.\n\n"
+    L"Click OK, then within 5 seconds click into an empty Excel cell (or Notepad).\nIt types two lines, about 1 second each.",
     L"typeit test", MB_OK | MB_ICONINFORMATION);
   Sleep(5000);
 
   wchar_t title[256] = L"(no title)";
   GetWindowTextW(GetForegroundWindow(), title, 256);
-  BOOL typed = typeText(L"typeit test 123");
+  typeRealKeys(L"Line A: real keys ABC-123", 10);
+  Sleep(300);
+  typeCharacters(L"Line B: characters ABC-123", 10);
+  wchar_t typed[64]; swprintf(typed, 64, L"%d of %d key events accepted", sent, wanted);
   wchar_t wv2[64]; readWebView2(wv2, 64);
 
   wchar_t report[1024];
@@ -52,11 +74,11 @@ int WINAPI wWinMain(HINSTANCE h, HINSTANCE p, PWSTR cmd, int show) {
     L"1. Program ran:            YES\n"
     L"2. Running as admin:       %ls\n"
     L"3. Window in front:        %ls\n"
-    L"4. Typing sent:            %ls\n"
+    L"4. Typing:                 %ls\n"
     L"5. WebView2 runtime:       %ls\n\n"
-    L"Check the cell: it should say \"typeit test 123\" and the cursor should have moved down.\n"
+    L"Check: there should be two full lines, each ending with Enter:\n  Line A: real keys ABC-123\n  Line B: characters ABC-123\n"
     L"Take a screenshot of this box and the cell and send it back.",
-    isAdmin() ? L"yes (should be no)" : L"no (good)", title, typed ? L"YES" : L"BLOCKED", wv2);
+    isAdmin() ? L"yes (should be no)" : L"no (good)", title, typed, wv2);
   MessageBoxW(NULL, report, L"typeit test - results", MB_OK | MB_ICONINFORMATION);
   return 0;
 }
