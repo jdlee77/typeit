@@ -6,10 +6,10 @@ The phone and computer link the same way scanit's Phone scanner does (`src/phone
 
 ## Status: checking that a work PC will run it
 
-Before building the Receiver, `test-exe/typeit-test.exe` (42 KB, no install, no admin rights) checks that a work PC will run an unsigned program, let it type into Excel, and has the WebView2 runtime. Download it, double-click it (if Windows says "protected your PC", choose **More info → Run anyway**), click OK, then click into an empty Excel cell within 5 seconds. It types two lines, one key at a time (`Line A: real keys ABC-123` as real key presses, `Line B: characters ABC-123` as plain characters), each followed by Enter, and shows what it found.
+Before building the Receiver, `test-exe/typeit-test.exe` (42 KB, no install, no admin rights) checks that a work PC will run an unsigned program, let it type into Excel, and has the WebView2 runtime. Download it, double-click it (if Windows says "protected your PC", choose **More info → Run anyway**), click OK, then click into an empty Excel cell within 5 seconds. It types `SN-4471-ABCD-xyz-0987` four times, one character at a time with a 5, 2, 1 and then 0 ms pause between keys, each followed by Enter, and shows what it found and how long each line took.
 
 To rebuild it on Linux (needs `gcc-mingw-w64-x86-64`), from `test-exe/`:
 
 ```bash
-x86_64-w64-mingw32-windres typeit-test.rc -O coff -o typeit-test.res && x86_64-w64-mingw32-gcc -municode -mwindows -Os -s -static typeit-test.c typeit-test.res -o typeit-test.exe -ladvapi32 -luser32
+x86_64-w64-mingw32-windres typeit-test.rc -O coff -o typeit-test.res && x86_64-w64-mingw32-gcc -municode -mwindows -Os -s -static typeit-test.c typeit-test.res -o typeit-test.exe -ladvapi32 -luser32 -lwinmm
 ```
