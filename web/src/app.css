@@ -1,0 +1,125 @@
+/* Phone first: big tap targets, 16px+ text so iPhone Safari doesn't zoom into inputs. Based on scanit's. */
+:root {
+  --ink: #1b1f24; --muted: #5b6470; --line: #d5dae0; --bg: #f6f7f9; --card: #fff;
+  --accent: #1f4e79; --accent-ink: #fff; --error: #a4161a; --warn: #8a5a00; --good: #1a7f37;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #e8eaed; --muted: #a0a7b0; --line: #3a4048; --bg: #15181c; --card: #1f2329;
+    --accent: #6ea8dc; --accent-ink: #0d1014; --error: #ff8a8a; --warn: #f0b45a; --good: #4ac26b; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main {
+  max-width: 40rem; margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+h1 { font-size: 1.6rem; margin: 0.4rem 0 0.6rem; overflow-wrap: anywhere; }
+a { color: var(--accent); }
+/* Scanning */
+button.secondary, .file-button {
+  background: var(--card); color: var(--ink); border: 1px solid var(--line);
+}
+.scan { width: 100%; margin: 0.5rem 0 0.25rem; font-size: 1.1rem; min-height: 3.4rem; }
+.scanner { display: grid; gap: 0.75rem; margin: 0.75rem 0 1rem; }
+.viewer {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 0.75rem;
+  background: #000; touch-action: manipulation; cursor: pointer;
+}
+.viewer video { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Matches AIM_INSET in scanner.js: 25% from top and bottom, 8% from the sides. */
+.aim.hit { border-color: #6fe39a; }
+.aim {
+  position: absolute; inset: 25% 8%; border: 2px solid rgba(255, 255, 255, 0.9); border-radius: 0.6rem;
+  box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.3); pointer-events: none;
+}
+.viewer .hint {
+  position: absolute; top: 0.5rem; left: 0.5rem; right: 0.5rem; margin: 0; text-align: center;
+  color: #fff; font-size: 0.9rem; text-shadow: 0 1px 2px #000; pointer-events: none;
+}
+.flash { position: absolute; inset: 0; background: rgba(255, 255, 255, 0.7); opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.flash.on { opacity: 1; transition: none; }
+.camera-controls { display: grid; gap: 0.75rem; }
+.field { display: grid; gap: 0.3rem; font-weight: 600; min-width: 0; }
+.field input[type=range] { width: 100%; accent-color: var(--accent); padding: 0; }
+.field .value { font-weight: 400; color: var(--muted); }
+select, textarea {
+  font: inherit; width: 100%; max-width: 100%; padding: 0.7rem 0.8rem; border: 1px solid var(--line);
+  border-radius: 0.5rem; background: var(--card); color: var(--ink);
+}
+textarea { font-family: ui-monospace, Menlo, Consolas, monospace; resize: vertical; }
+button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.small { font-size: 0.9rem; font-weight: 400; color: var(--muted); margin: 0; }
+.file-button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.9rem;
+  padding: 0.7rem 1rem; border-radius: 0.5rem; font-weight: 600; cursor: pointer; margin-bottom: 0.4rem;
+}
+.file-button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.problem {
+  display: grid; gap: 0.6rem; padding: 0.8rem 0.9rem; border: 1px solid var(--line);
+  border-left: 4px solid var(--error); border-radius: 0.5rem; background: var(--card);
+}
+.problem button { justify-self: start; }
+.back { display: inline-block; padding: 0.5rem 0; font-size: 1rem; }
+.back::before { content: "‹ "; }
+.meta { color: var(--muted); }
+.row { display: flex; gap: 0.5rem; align-items: center; }
+.row.wrap { flex-wrap: wrap; }
+input[type=text] {
+  flex: 1; min-width: 0; font: inherit; padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line); border-radius: 0.5rem; background: var(--card); color: var(--ink);
+}
+button {
+  font: inherit; font-weight: 600; padding: 0.7rem 1rem; min-height: 2.9rem; cursor: pointer;
+  border: 0; border-radius: 0.5rem; background: var(--accent); color: var(--accent-ink);
+}
+button:disabled { opacity: 0.45; cursor: default; }
+button.wide { width: 100%; margin: 0.5rem 0; }
+button.scan { font-size: 1.1rem; min-height: 3.4rem; }
+.error, .bad { color: var(--error); font-weight: 600; }
+.good { color: var(--good); font-weight: 600; }
+.small { font-size: 0.9rem; color: var(--muted); }
+h2 { font-size: 1.15rem; margin: 0; }
+
+/* PCs */
+ul { list-style: none; padding: 0; margin: 0.5rem 0; }
+.pcs li { margin-bottom: 0.5rem; }
+.pc {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; text-align: left;
+  background: var(--card); color: var(--ink); border: 1px solid var(--line);
+}
+.name { overflow-wrap: anywhere; min-width: 0; }
+
+/* Scanning for a PC */
+.status { margin: 0.2rem 0 0.4rem; padding: 0.55rem 0.75rem; border-radius: 0.5rem; background: var(--card); border: 1px solid var(--line); }
+.status.good { border-left: 4px solid var(--good); }
+.status.bad { border-left: 4px solid var(--error); background: color-mix(in srgb, var(--error) 10%, var(--card)); }
+.target { margin: 0.4rem 0; overflow-wrap: anywhere; }
+.target.bad { color: var(--error); font-weight: 600; }
+.type-form { margin: 0.5rem 0 1rem; }
+.entries-head { justify-content: space-between; margin-top: 0.5rem; }
+.entries-head button { min-height: 2.4rem; padding: 0.35rem 0.7rem; font-size: 0.9rem; }
+.entry {
+  display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 0.5rem; padding: 0.6rem 0.8rem; margin-bottom: 0.4rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: 0.5rem;
+}
+.entry.refused { border-left: 4px solid var(--error); }
+.entry .code { font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; min-width: 0; }
+.entry .detail { grid-column: 1 / -1; font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag { background: var(--line); border-radius: 999px; padding: 0.05rem 0.55rem; font-size: 0.75rem; font-weight: 700; margin-left: 0.25rem; }
+
+/* Settings */
+.settings { margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 0.75rem; }
+.settings summary { font-weight: 600; cursor: pointer; padding: 0.4rem 0; }
+.settings > * + * { margin-top: 0.75rem; }
+fieldset.choices { border: 0; padding: 0; margin: 0.5rem 0 0; }
+legend { font-weight: 600; padding: 0; margin-bottom: 0.3rem; }
+.choice { display: flex; gap: 0.6rem; align-items: center; font-weight: 400; padding: 0.35rem 0; }
+.choice input { width: 1.3rem; height: 1.3rem; accent-color: var(--accent); }
+button.secondary.danger { color: var(--error); }

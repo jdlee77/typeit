@@ -1,0 +1,41 @@
+# Builds typeit (the Receiver) on a Windows machine with Microsoft's compiler, and puts it on the
+# "receiver" release, so it downloads from one stable link:
+# https://github.com/jdlee77/typeit/releases/download/receiver/typeit.exe
+name: receiver
+
+on:
+  push:
+    paths: ["receiver/**", "web/**", ".github/workflows/receiver.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: receiver
+      - name: Build
+        run: cargo build --release --locked --manifest-path receiver/Cargo.toml
+      - name: Name the program
+        run: cp receiver/target/release/typeit.exe typeit.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: typeit
+          path: typeit.exe
+      - name: Publish to the receiver release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="typeit for Windows, built from ${GITHUB_REF_NAME} at ${GITHUB_SHA::7}. Download typeit.exe and run it: no install, no admin rights."
+          gh release view receiver >/dev/null 2>&1 \
+            || gh release create receiver --prerelease --title "typeit for Windows (latest build)" --notes "$notes" --target "$GITHUB_SHA"
+          gh release edit receiver --notes "$notes"
+          gh release upload receiver typeit.exe --clobber
