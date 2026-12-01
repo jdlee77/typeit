@@ -141,6 +141,8 @@ function drawCode() {
   drawnFor = receiver.id;
 }
 
+// A link would open inside this window; open the credit in the PC's own browser instead.
+$("credit").querySelector("a").addEventListener("click", event => { event.preventDefault(); invoke("open_credit").catch(() => {}); });
 $("show-code").addEventListener("click", () => { codeShown = true; render(); });
 $("hide-code").addEventListener("click", () => { codeShown = false; render(); });
 $("autostart").addEventListener("change", event => setAutostart(event.target.checked));

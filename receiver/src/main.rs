@@ -107,6 +107,12 @@ fn set_autostart(app: AppHandle, on: bool) -> Result<(), String> {
     if on { launcher.enable() } else { launcher.disable() }.map_err(|e| e.to_string())
 }
 
+/// The credit link in the window opens Jon Lee's site in the PC's own browser.
+#[tauri::command]
+fn open_credit() {
+    keyboard::open_in_browser("https://jdlee77.github.io/");
+}
+
 fn show_window(app: &AppHandle) {
     if let Some(window) = app.get_webview_window("main") {
         let _ = window.unminimize();
@@ -122,7 +128,7 @@ fn main() {
         .plugin(tauri_plugin_autostart::init(MacosLauncher::LaunchAgent, Some(vec![HIDDEN_ARG])))
         .invoke_handler(tauri::generate_handler![
             window_in_front, type_entry, press_undo, computer_name, load_receiver, save_receiver,
-            set_linked, autostart_enabled, set_autostart
+            set_linked, autostart_enabled, set_autostart, open_credit
         ])
         .setup(|app| {
             let open = MenuItem::with_id(app, "open", "Open typeit", true, None::<&str>)?;
@@ -177,8 +183,15 @@ mod keyboard {
             SendInput, INPUT, INPUT_0, INPUT_KEYBOARD, KEYBDINPUT, KEYEVENTF_KEYUP, KEYEVENTF_UNICODE, VK_CONTROL, VK_RETURN,
             VK_TAB,
         },
-        UI::WindowsAndMessaging::{GetForegroundWindow, GetWindowTextW, GetWindowThreadProcessId},
+        UI::Shell::ShellExecuteW,
+        UI::WindowsAndMessaging::{GetForegroundWindow, GetWindowTextW, GetWindowThreadProcessId, SW_SHOWNORMAL},
     };
+
+    pub fn open_in_browser(url: &str) {
+        let wide = |s: &str| s.encode_utf16().chain(Some(0)).collect::<Vec<u16>>();
+        let (verb, target) = (wide("open"), wide(url));
+        unsafe { ShellExecuteW(std::ptr::null_mut(), verb.as_ptr(), target.as_ptr(), std::ptr::null(), std::ptr::null(), SW_SHOWNORMAL) };
+    }
 
     struct Keys { pause_ms: u64, sent: u32, accepted: u32 }
 
@@ -287,6 +300,7 @@ mod keyboard {
     use super::WindowInFront;
     pub fn type_entry(_: &str, _: &str, _: u64) -> Result<(), String> { Err("typeit only types on Windows.".into()) }
     pub fn press_undo(_: u64) -> Result<(), String> { Err("typeit only types on Windows.".into()) }
+    pub fn open_in_browser(_: &str) {}
     pub fn window_in_front() -> WindowInFront {
         WindowInFront { hwnd: 0, title: String::new(), app: String::new(), own: false, elevated: false, locked: false }
     }

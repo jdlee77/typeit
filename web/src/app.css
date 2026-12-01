@@ -123,3 +123,6 @@ legend { font-weight: 600; padding: 0; margin-bottom: 0.3rem; }
 .choice { display: flex; gap: 0.6rem; align-items: center; font-weight: 400; padding: 0.35rem 0; }
 .choice input { width: 1.3rem; height: 1.3rem; accent-color: var(--accent); }
 button.secondary.danger { color: var(--error); }
+
+/* Credit, at the bottom of every page */
+.credit { text-align: center; font-size: 0.9rem; color: var(--muted); padding: 0 16px max(24px, env(safe-area-inset-bottom)); }
