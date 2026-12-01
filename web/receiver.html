@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>typeit</title>
+<link rel="stylesheet" href="src/app.css">
+<style>
+  body { font-size: 15px; }
+  main { padding: 16px 20px 24px; }
+  .qr { display: grid; justify-items: center; gap: 0.5rem; padding: 1rem; background: #fff; border-radius: 0.75rem; border: 1px solid var(--line); }
+  .qr svg { width: 240px; height: 240px; }
+  .qr p { color: #1b1f24; margin: 0; text-align: center; }
+  .note { font-size: 0.9rem; color: var(--muted); }
+  .choice { font-weight: 400; }
+  section + section { margin-top: 1.1rem; }
+</style>
+<script type="module" src="src/receiver.js"></script>
+</head>
+<body>
+<main>
+  <h1>typeit</h1>
+  <p class="status" id="status" role="status">Starting…</p>
+  <p class="target" id="target" hidden></p>
+
+  <section id="link-section" hidden>
+    <h2>Link a phone</h2>
+    <p>On your phone, scan this code with the camera. It opens typeit's phone page and links to this PC.</p>
+    <div class="qr" id="qr"></div>
+    <p class="note">Anyone who scans this code can type into this PC until you choose Forget, so don't share it.</p>
+    <button type="button" class="secondary" id="hide-code" hidden>Hide the code</button>
+  </section>
+
+  <section>
+    <button type="button" class="secondary" id="show-code" hidden>Link a phone</button>
+  </section>
+
+  <section>
+    <label class="choice"><input type="checkbox" id="autostart"> Start typeit with Windows</label>
+    <p class="note">Closing this window keeps typeit running by the clock (its icon is green while a phone is linked). To stop it, right-click that icon and choose Quit.</p>
+  </section>
+
+  <section>
+    <button type="button" class="secondary danger" id="forget">Forget the phone</button>
+    <div class="problem" id="forget-confirm" hidden>
+      <p>Forget the phone? It will stop typing here, and this PC gets a new code: any phone will have to scan it again.</p>
+      <div class="row"><button type="button" id="forget-yes">Forget</button><button type="button" class="secondary" id="forget-no">Keep</button></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

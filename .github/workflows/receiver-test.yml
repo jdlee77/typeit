@@ -1,0 +1,41 @@
+# Builds the receiver test on a Windows machine with Microsoft's compiler (as the real Receiver will
+# be built) and puts it on the "receiver-test" release, so it can be downloaded from a stable link:
+# https://github.com/jdlee77/typeit/releases/download/receiver-test/typeit-receiver-test.exe
+name: receiver test
+
+on:
+  push:
+    paths: ["receiver-test/**", ".github/workflows/receiver-test.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: receiver-test
+      - name: Build
+        run: cargo build --release --locked --manifest-path receiver-test/Cargo.toml
+      - name: Name the program
+        run: cp receiver-test/target/release/typeit-receiver-test.exe typeit-receiver-test.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: typeit-receiver-test
+          path: typeit-receiver-test.exe
+      - name: Publish to the receiver-test release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="Test build from ${GITHUB_REF_NAME} at ${GITHUB_SHA::7}. Checks that a work PC will run the typeit Receiver."
+          gh release view receiver-test >/dev/null 2>&1 \
+            || gh release create receiver-test --prerelease --title "Receiver test" --notes "$notes" --target "$GITHUB_SHA"
+          gh release edit receiver-test --notes "$notes"
+          gh release upload receiver-test typeit-receiver-test.exe --clobber
