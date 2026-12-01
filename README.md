@@ -7,7 +7,7 @@ Turns a phone into a barcode scanner for a Windows PC: each code the phone reads
 ## Using it
 
 1. **On the PC**, download [typeit.exe](https://github.com/jdlee77/typeit/releases/download/receiver/typeit.exe) and run it. There's nothing to install and it needs no admin rights. It shows a QR code.
-2. **On the phone**, scan that code with the camera. It opens typeit's phone page (<https://jdlee77.github.io/typeit/>) and links to the PC. Add the page to the home screen to open it like an app.
+2. **On the phone**, scan that code with the camera. It opens typeit's phone page (<https://jdlee77.github.io/typeit/web/>) and links to the PC. Add the page to the home screen to open it like an app.
 3. Click into a cell on the PC, tap **Start scanning** on the phone, and scan. The phone shows which window the codes are going into, and a ✓ or ✗ for each one.
 
 After the first time, the two remember each other: open typeit on the phone and it links on its own while typeit runs on the PC (it starts with Windows unless you untick that). Either side can **Forget** the other; then the code has to be scanned again.
@@ -17,7 +17,7 @@ Settings on the phone: what to press after each code (Enter, Tab or nothing), an
 ## How it's put together
 
 - `receiver/`: **typeit**, the Receiver, a small Tauri program. Its Rust side (`src/main.rs`) types each Entry one character at a time (10 ms between key events; see below), reads the window in front, keeps the Receiver's address and secret in the user's settings folder, shows the icon by the clock and starts with Windows (the user's own Run key, so no admin rights). Its window is `web/receiver.html`.
-- `web/`: the pages, published to GitHub Pages and also built into the Receiver.
+- `web/`: the pages, published on GitHub Pages and also built into the Receiver.
   - `index.html`, `src/phone.js`: the Scanner (the phone page).
   - `receiver.html`, `src/receiver.js`: the Receiver's window, which runs the Link on the PC.
   - `src/link.js`: the Link, used by both. The phone and PC find each other through PeerJS's free public server, then talk directly (WebRTC). Every message is encrypted and signed with a secret from the QR code (`docs/adr/0002`).
@@ -27,7 +27,7 @@ Settings on the phone: what to press after each code (Enter, Tab or nothing), an
   - `vendor/`: PeerJS 1.5.5, qrcode-generator 2.0.4 and zxing-wasm 3.1.6, copied in.
 - `receiver-test/`, `test-exe/`: the test programs that checked a work PC would run typeit (see below).
 
-GitHub builds typeit.exe on a Windows machine with Microsoft's compiler on every change to `receiver/` or `web/` (`.github/workflows/receiver.yml`), runs the tests on every push, and publishes the phone page whenever `main` changes.
+GitHub builds typeit.exe on a Windows machine with Microsoft's compiler on every change to `receiver/` or `web/` (`.github/workflows/receiver.yml`), and runs the tests on every push. GitHub Pages publishes the repository from `main` as it is: the phone page is `web/`, and the root `index.html` forwards there, keeping a QR code's `#link=`.
 
 ## Trying the pages on your computer
 

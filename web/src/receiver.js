@@ -5,7 +5,7 @@ import { receiverLink, newReceiver, linkUrl, LISTENING, LINKED, OFFLINE } from "
 import { textToType } from "./entries.js";
 import { qrcode } from "../vendor/qrcode-generator-2.0.4.js";
 
-const PHONE_PAGE = "https://jdlee77.github.io/typeit/";
+const PHONE_PAGE = "https://jdlee77.github.io/typeit/web/";
 const TARGET_CHECK_MS = 700;
 
 const { invoke } = window.__TAURI__.core;

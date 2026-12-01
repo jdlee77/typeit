@@ -190,7 +190,7 @@ function scanFor(pc) {
     if (target?.refusal) { targetLine.textContent = `Not typing: ${target.refusal}`; targetLine.className = "target bad"; }
     else { targetLine.replaceChildren("Typing into: ", el("strong", {}, target?.title || "…")); targetLine.className = "target"; }
 
-    startButton.textContent = scanning ? "Stop scanning" : "Start scanning";
+    startButton.textContent = scanning ? "Stop scanning" : linked ? "Start scanning" : "Start scanning (once linked)";
     startButton.disabled = !linked;
     typeButton.disabled = !linked;
     undoButton.disabled = !linked || undoing || !entries.canUndo(target);
