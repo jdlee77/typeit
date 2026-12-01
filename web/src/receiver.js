@@ -141,8 +141,10 @@ function drawCode() {
   drawnFor = receiver.id;
 }
 
-// A link would open inside this window; open the credit in the PC's own browser instead.
-$("credit").querySelector("a").addEventListener("click", event => { event.preventDefault(); invoke("open_credit").catch(() => {}); });
+// A link would open inside this window; open How it works and the credit in the PC's own browser instead.
+for (const a of $("credit").querySelectorAll("a[data-page]")) {
+  a.addEventListener("click", event => { event.preventDefault(); invoke("open_page", { page: a.dataset.page }).catch(() => {}); });
+}
 $("show-code").addEventListener("click", () => { codeShown = true; render(); });
 $("hide-code").addEventListener("click", () => { codeShown = false; render(); });
 $("autostart").addEventListener("change", event => setAutostart(event.target.checked));

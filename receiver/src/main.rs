@@ -107,10 +107,14 @@ fn set_autostart(app: AppHandle, on: bool) -> Result<(), String> {
     if on { launcher.enable() } else { launcher.disable() }.map_err(|e| e.to_string())
 }
 
-/// The credit link in the window opens Jon Lee's site in the PC's own browser.
+/// The links at the bottom of the window open in the PC's own browser. Only these two addresses.
 #[tauri::command]
-fn open_credit() {
-    keyboard::open_in_browser("https://jdlee77.github.io/");
+fn open_page(page: String) {
+    match page.as_str() {
+        "help" => keyboard::open_in_browser("https://jdlee77.github.io/typeit/web/help.html"),
+        "credit" => keyboard::open_in_browser("https://jdlee77.github.io/"),
+        _ => {}
+    }
 }
 
 fn show_window(app: &AppHandle) {
@@ -128,7 +132,7 @@ fn main() {
         .plugin(tauri_plugin_autostart::init(MacosLauncher::LaunchAgent, Some(vec![HIDDEN_ARG])))
         .invoke_handler(tauri::generate_handler![
             window_in_front, type_entry, press_undo, computer_name, load_receiver, save_receiver,
-            set_linked, autostart_enabled, set_autostart, open_credit
+            set_linked, autostart_enabled, set_autostart, open_page
         ])
         .setup(|app| {
             let open = MenuItem::with_id(app, "open", "Open typeit", true, None::<&str>)?;

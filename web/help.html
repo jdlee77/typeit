@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How typeit works</title>
+<meta name="description" content="How to set up and use typeit: scan barcodes with your phone and have them typed on your PC.">
+<meta name="theme-color" content="#1f4e79">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="src/app.css">
+<style>
+  main { line-height: 1.5; }
+  h2 { font-size: 1.25rem; margin: 1.8rem 0 0.5rem; }
+  h3 { font-size: 1.05rem; margin: 1.2rem 0 0.3rem; }
+  p, li { margin: 0.4rem 0; }
+  ol, ul.dots { padding-left: 1.4rem; margin: 0.4rem 0; }
+  ol { list-style: decimal; }
+  ul.dots { list-style: disc; }
+  .toc { background: var(--card); border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.6rem 0.9rem; }
+  .toc ul { margin: 0.2rem 0; }
+  .toc li { margin: 0.2rem 0; }
+  dt { font-weight: 600; margin-top: 0.8rem; }
+  dd { margin: 0.2rem 0 0; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.95em; background: var(--card); border: 1px solid var(--line); border-radius: 0.3rem; padding: 0 0.25rem; }
+  .button-link { display: inline-block; margin: 0.4rem 0; padding: 0.7rem 1rem; border-radius: 0.5rem; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">typeit</a>
+  <h1>How typeit works</h1>
+  <p>typeit turns your phone into a barcode scanner for your Windows PC. Each code the phone reads is typed wherever the PC's cursor is (an Excel cell, a web form, anything), followed by Enter, just as a USB barcode scanner would type it.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <ul>
+      <li><a href="#setup">Setting it up</a></li>
+      <li><a href="#scanning">Scanning</a></li>
+      <li><a href="#settings">Settings</a></li>
+      <li><a href="#pc">The program on the PC</a></li>
+      <li><a href="#messages">What the messages mean</a></li>
+      <li><a href="#privacy">Privacy and safety</a></li>
+      <li><a href="#words">Words typeit uses</a></li>
+    </ul>
+  </nav>
+
+  <h2 id="setup">Setting it up</h2>
+  <p>You need a Windows PC and a phone with a camera, both online. It takes about a minute, once.</p>
+  <ol>
+    <li><strong>On the PC</strong>, download typeit and run it. There's nothing to install and it doesn't need admin rights.<br>
+      <a class="button-link" href="https://github.com/jdlee77/typeit/releases/download/receiver/typeit.exe">Download typeit for Windows</a></li>
+    <li>typeit opens a window showing a <strong>QR code</strong>.</li>
+    <li><strong>On the phone</strong>, point the camera at that code and open the link it offers. typeit's phone page opens and links to the PC: it says <strong>Linked to</strong> and your PC's name.</li>
+    <li>Optional: add the phone page to your home screen (iPhone: Share, then Add to Home Screen; Android: the browser's menu, then Add to Home screen), so it opens like an app.</li>
+  </ol>
+  <p>After that, the phone and PC remember each other. Open typeit on the phone and it links on its own whenever typeit is running on the PC. typeit starts with Windows, so normally it's always there.</p>
+
+  <h2 id="scanning">Scanning</h2>
+  <ol>
+    <li>On the PC, click where the first code should go, for example the top cell of a column in Excel.</li>
+    <li>On the phone, tap <strong>Start scanning</strong> and hold a barcode or QR code inside the box.</li>
+    <li>The phone beeps, and the code is typed on the PC, followed by Enter, so the next code goes in the cell below. Keep scanning: the camera stays on.</li>
+  </ol>
+  <ul class="dots">
+    <li><strong>Typing into:</strong> above the camera shows which window on the PC the codes are going into. Check it before you scan.</li>
+    <li>Each code appears in the phone's <strong>Entries</strong> list with <strong>✓ Typed into</strong> and the window, or <strong>✗</strong> and the reason it wasn't typed.</li>
+    <li>Holding the same code in front of the camera types it only once. Scanning it again after taking it away (2 seconds or more) types it again, marked <strong>Repeat</strong>, so you can spot accidental double scans.</li>
+    <li>Can't scan a label? Type the code in the <strong>Or type a code</strong> box and tap Send, or use <strong>Take a photo</strong>, which uses the phone's own camera and often focuses better up close.</li>
+    <li><strong>Undo on PC (Ctrl+Z)</strong> undoes the newest code, as long as the same window is still in front on the PC. In Excel this removes it from its cell.</li>
+    <li>The Entries list is only on the phone's screen, and is cleared when you leave it. Everything scanned ends up where it was typed on the PC.</li>
+  </ul>
+
+  <h2 id="settings">Settings</h2>
+  <p>On the phone, open <strong>Settings</strong> at the bottom of the scanning screen.</p>
+  <dl>
+    <dt>After each Entry, press</dt>
+    <dd><strong>Enter</strong> (the next cell down, or submits a one-line form), <strong>Tab</strong> (the next cell to the right, or the next field), or <strong>Nothing</strong>.</dd>
+    <dt>Keep codes exactly as scanned in Excel</dt>
+    <dd>On by default. Excel changes codes that look like numbers or dates: <code>00123</code> becomes <code>123</code>, <code>1-2</code> becomes 2 January, and long numbers become <code>1.23E+17</code>. With this on, typeit types an apostrophe first when Excel is in front, which tells Excel to keep the code exactly as it is. Excel doesn't show the apostrophe in the cell.</dd>
+    <dt>Forget</dt>
+    <dd>Removes the PC from this phone and tells the PC. To use it again, scan its QR code again.</dd>
+  </dl>
+
+  <h2 id="pc">The program on the PC</h2>
+  <ul class="dots">
+    <li>Closing typeit's window doesn't stop it: it keeps running as an icon by the clock (you may need to click the ^ arrow to see it). The icon is <strong>green</strong> while a phone is linked and <strong>grey</strong> otherwise. Click it to open the window again.</li>
+    <li>To stop typeit, right-click the icon and choose <strong>Quit typeit</strong>.</li>
+    <li><strong>Start typeit with Windows</strong> is turned on when you first link a phone. Untick it in the window if you'd rather start typeit yourself.</li>
+    <li><strong>Link a phone</strong> shows the QR code again, for example for a new phone. One phone can be linked at a time.</li>
+    <li><strong>Forget the phone</strong> stops the linked phone typing here and gives the PC a new code, so neither that phone nor anyone who saw the old code can link again.</li>
+  </ul>
+
+  <h2 id="messages">What the messages mean</h2>
+  <dl>
+    <dt>Can't reach your PC. Check typeit is running on it…</dt>
+    <dd>typeit isn't running on the PC, or one of them is offline. Start typeit on the PC (or check its icon by the clock). The phone keeps trying and links as soon as it can. If both are on and online but it never links, the network may block direct connections (some office and guest Wi-Fi do): put the phone on the same Wi-Fi as the PC.</dd>
+    <dt>Start scanning (once linked)</dt>
+    <dd>The camera only starts while linked, so nothing gets scanned that can't be typed.</dd>
+    <dt>✗ the PC is locked</dt>
+    <dd>Unlock the PC and scan again. Codes are never saved to type later, because by then the cursor may be somewhere else.</dd>
+    <dt>✗ typeit's own window is in front on the PC</dt>
+    <dd>Click where the code should go (for example an Excel cell), then scan again.</dd>
+    <dt>✗ … runs as administrator</dt>
+    <dd>Windows doesn't let ordinary programs type into programs started "as administrator". Use that program normally (not as administrator), or type the code there yourself.</dd>
+    <dt>The PC didn't answer, so it may not have been typed</dt>
+    <dd>The link dropped while the code was being sent. Look on the PC to see whether it arrived before scanning again.</dd>
+    <dt>Your PC doesn't know this phone any more</dt>
+    <dd>Someone chose Forget on the PC, so it has a new code. Tap <strong>Scan its code again</strong> and scan the code the PC shows.</dd>
+    <dt>Another phone is linked to your PC</dt>
+    <dd>Only one phone at a time. Close typeit on the other phone (or choose Forget there), then tap Try again.</dd>
+    <dt>Windows says the download is a virus, or "Windows protected your PC"</dt>
+    <dd>typeit types into other programs, which some security tools treat as suspicious in a new, unsigned program. Don't turn your protection off on a work PC: ask your IT team to check and allow it. The source code is public on <a href="https://github.com/jdlee77/typeit">GitHub</a>.</dd>
+  </dl>
+
+  <h2 id="privacy">Privacy and safety</h2>
+  <ul class="dots">
+    <li>There are no accounts and no typeit server. Codes go straight from the phone to the PC, encrypted.</li>
+    <li>To find each other, the phone and PC are introduced by a free public service (PeerJS). It never sees what you scan: every message is locked with a secret that only your phone and PC hold, from the QR code.</li>
+    <li>Because of that secret, only a phone that scanned your PC's QR code can type into it, so <strong>don't share or post a picture of the QR code</strong>. If you think someone has it, choose Forget on the PC to make a new one.</li>
+    <li>The phone keeps only the PCs it's linked to and your settings. The PC keeps only its own address and secret. Neither keeps a history of what was scanned.</li>
+    <li>typeit only types while a phone is linked, and only what the phone sends.</li>
+  </ul>
+
+  <h2 id="words">Words typeit uses</h2>
+  <dl>
+    <dt>Scanner</dt><dd>The phone, used as the PC's barcode scanner.</dd>
+    <dt>Receiver</dt><dd>The typeit program on the PC, which types what the phone sends.</dd>
+    <dt>Link</dt><dd>The connection between the two, made once by scanning the QR code.</dd>
+    <dt>Entry</dt><dd>One code, as typed on the PC.</dd>
+    <dt>Repeat</dt><dd>An Entry with the same code as the one just before it.</dd>
+    <dt>Forget</dt><dd>Ending a Link for good, from either side.</dd>
+  </dl>
+
+  <p class="small" style="margin-top:2rem">For developers: the source code, design notes and decision records are on <a href="https://github.com/jdlee77/typeit">GitHub</a>.</p>
+</main>
+<footer class="credit">By <a href="https://jdlee77.github.io/" target="_blank" rel="noopener">Jon Lee</a></footer>
+</body>
+</html>

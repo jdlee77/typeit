@@ -19,6 +19,7 @@ Settings on the phone: what to press after each code (Enter, Tab or nothing), an
 - `receiver/`: **typeit**, the Receiver, a small Tauri program. Its Rust side (`src/main.rs`) types each Entry one character at a time (10 ms between key events; see below), reads the window in front, keeps the Receiver's address and secret in the user's settings folder, shows the icon by the clock and starts with Windows (the user's own Run key, so no admin rights). Its window is `web/receiver.html`.
 - `web/`: the pages, published on GitHub Pages and also built into the Receiver.
   - `index.html`, `src/phone.js`: the Scanner (the phone page).
+  - `help.html`: How it works, the guide for people using typeit, linked at the bottom of the phone page and the Receiver's window.
   - `receiver.html`, `src/receiver.js`: the Receiver's window, which runs the Link on the PC.
   - `src/link.js`: the Link, used by both. The phone and PC find each other through PeerJS's free public server, then talk directly (WebRTC). Every message is encrypted and signed with a secret from the QR code (`docs/adr/0002`).
   - `src/entries.js`: the rules about Entries (cleaning a code, Repeats, Excel's apostrophe, when Undo is offered), kept apart so they're easy to test.

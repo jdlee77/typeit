@@ -3,7 +3,7 @@
 // (Linking itself always needs internet.)
 const CACHE = "typeit";
 const FILES = [
-  "./", "index.html", "manifest.webmanifest", "src/app.css", "src/phone.js", "src/link.js", "src/entries.js",
+  "./", "index.html", "help.html", "manifest.webmanifest", "src/app.css", "src/phone.js", "src/link.js", "src/entries.js",
   "src/scanner.js", "src/scan-reading.js", "src/dom.js", "vendor/peerjs-1.5.5.min.js",
   "vendor/zxing-wasm-reader-3.1.6.js", "vendor/zxing_reader-3.1.6.wasm", "icons/icon-192.png", "icons/icon-512.png",
 ];
